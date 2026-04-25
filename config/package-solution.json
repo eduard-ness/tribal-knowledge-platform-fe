@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "tribal-knowledge-client-side-solution",
+    "id": "8780300d-7556-4899-9093-5cea14a11f75",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.22.2"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "tribal-knowledge description"
+      },
+      "longDescription": {
+        "default": "tribal-knowledge description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "tribal-knowledge Feature",
+        "description": "The feature that activates elements of the tribal-knowledge solution.",
+        "id": "f61607d7-372d-4c9e-bbc0-7eac711d0365",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/tribal-knowledge.sppkg"
+  }
+}

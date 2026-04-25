@@ -1,0 +1,833 @@
+/* Variables */
+$sp-blue: #0078d4;
+$sp-blue-dark: #005a9e;
+$sp-blue-light: #deecf9;
+$sp-border: #edebe9;
+$sp-muted: #605e5c;
+$sp-hover: #f3f2f1;
+$sp-white: #ffffff;
+$sp-page: #f3f2f1;
+$r: 4px;
+
+$c-blue: #0078d4;
+$c-green: #2e7d32;
+$c-purple: #5c2d91;
+$c-amber: #f57f17;
+$c-teal: #00796b;
+
+/* Root */
+.tkpRoot {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: $sp-page;
+  color: #323130;
+  font-size: 14px;
+}
+
+.act {
+  font-weight: 600;
+}
+
+
+/* Colors */
+.cBlue {
+  color: $c-blue;
+}
+
+.cGreen {
+  color: $c-green;
+}
+
+.cPurple {
+  color: $c-purple;
+}
+
+.cAmber {
+  color: $c-amber;
+}
+
+.cTeal {
+  color: $c-teal;
+}
+
+/* ── Webpart ── */
+.wp {
+  margin-top: 20px;
+  background: #fff;
+  border: 1px solid $sp-border;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* Header */
+.wpHdr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: $c-purple;
+}
+
+.wpHdrIcon {
+  margin-right: 2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wpHdrTitle {
+  font-weight: 600;
+  color: #fff;
+}
+
+.wpHdrSub {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.wpBadge {
+  margin-left: auto;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Tabs */
+.wpTabs {
+  display: flex;
+  border-top: 1px solid $sp-border;
+  border-bottom: 1px solid $sp-border;
+  background: #faf9f8;
+}
+
+.wpTab {
+  flex: 1;
+  padding: 10px;
+  cursor: pointer;
+  border: none;
+  background: none;
+  font: inherit;
+  color: $sp-muted;
+  border-bottom: 3px solid transparent;
+
+  &:hover {
+    background: $sp-hover;
+    color: #323130;
+  }
+}
+
+.tMgr {
+  font-weight: 500;
+}
+
+.tVp {
+  font-weight: 500;
+}
+
+.tGraph {
+  font-weight: 500;
+}
+
+.tArch {
+  font-weight: 500;
+}
+
+.tStats {
+  font-weight: 500;
+}
+
+.tMgr.act {
+  color: $c-blue;
+  border-bottom-color: $c-blue;
+  background: #fff;
+}
+
+.tVp.act {
+  color: $c-teal;
+  border-bottom-color: $c-teal;
+  background: #fff;
+}
+
+.tGraph.act {
+  color: $c-purple;
+  border-bottom-color: $c-purple;
+  background: #fff;
+}
+
+.tArch.act {
+  color: $c-amber;
+  border-bottom-color: $c-amber;
+  background: #fff;
+}
+
+.tStats.act {
+  color: $c-green;
+  border-bottom-color: $c-green;
+  background: #fff;
+}
+
+/* Panel */
+.wpPanel {
+  padding: 20px;
+}
+
+.vis {
+  display: block;
+}
+
+/* Callout */
+.callout {
+  background: #f3f2f1;
+  padding: 10px 12px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  border-left: 3px solid $sp-blue;
+  line-height: 1.5;
+}
+
+.secLbl {
+  font-weight: 700;
+  margin: 10px 0;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: $sp-muted;
+}
+
+/* Source cards */
+.srcGrid {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.srcCard {
+  border: 1px solid $sp-border;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #fff;
+  text-align: left;
+  min-width: 0;
+  flex: 1;
+  font: inherit;
+
+  &:hover {
+    border-color: $sp-blue;
+    background: $sp-blue-light;
+  }
+}
+
+.sel {
+  border-color: $sp-blue;
+  background: $sp-blue-light;
+}
+
+.srcIcon {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.srcName {
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.srcDesc {
+  font-size: 12px;
+  color: $sp-muted;
+  line-height: 1.4;
+}
+
+/* Upload */
+.dropzone {
+  border: 2px dashed $sp-border;
+  padding: 20px;
+  text-align: center;
+  border-radius: 6px;
+  background: #faf9f8;
+  margin-bottom: 16px;
+}
+
+.dzIcon {
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+.dzTitle {
+  font-weight: 600;
+}
+
+.dzSub {
+  font-size: 12px;
+  color: $sp-muted;
+  margin-top: 2px;
+}
+
+/* URLs */
+.urlRow {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.inp {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid #c8c6c4;
+  border-radius: $r;
+  font: inherit;
+}
+
+/* Buttons */
+.btn {
+  padding: 6px 12px;
+  border-radius: $r;
+  cursor: pointer;
+  font: inherit;
+  border: none;
+}
+
+.btnP {
+  background: $sp-blue;
+  color: white;
+
+  &:hover {
+    background: $sp-blue-dark;
+  }
+}
+
+.btnS {
+  border: 1px solid $sp-blue;
+  color: $sp-blue;
+  background: #fff;
+
+  &:hover {
+    background: $sp-blue-light;
+  }
+}
+
+.btnSm {
+  font-size: 12px;
+  padding: 5px 10px;
+}
+
+/* Divider */
+.divider {
+  height: 1px;
+  background: $sp-border;
+  margin: 16px 0;
+}
+
+.actionRow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.estimate {
+  margin-left: auto;
+  font-size: 12px;
+  color: $sp-muted;
+}
+
+/* Ingest */
+.ingestWrap {
+  margin-top: 18px;
+}
+
+.ingestItem {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+  align-items: center;
+}
+
+.ingestIcon {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.ingestMain {
+  flex: 1;
+  min-width: 0;
+}
+
+.ingestName {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.progBar {
+  height: 4px;
+  background: #eee;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 6px 0;
+}
+
+.progFill {
+  height: 100%;
+  background: $sp-blue;
+}
+
+.ingestDetail {
+  font-size: 11px;
+  color: $sp-muted;
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+
+.bDone {
+  color: $c-green;
+  background: #e8f5e9;
+}
+
+.bProc {
+  color: $c-amber;
+  background: #fff8e1;
+}
+
+.bQue {
+  color: gray;
+  background: #f3f2f1;
+}
+
+/* Chat */
+.chatArea {
+  border: 1px solid $sp-border;
+  padding: 10px;
+  height: 300px;
+  overflow-y: auto;
+  background: #faf9f8;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.msg {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.user {
+  flex-direction: row-reverse;
+}
+
+.msgAv {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ccc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.avAi {
+  background: $sp-blue;
+  color: white;
+}
+
+.avUsr {
+  background: gray;
+  color: white;
+}
+
+.msgBbl {
+  padding: 8px 10px;
+  border-radius: 6px;
+  max-width: 760px;
+  line-height: 1.5;
+}
+
+.bblAi {
+  background: #fff;
+  border: 1px solid $sp-border;
+}
+
+.bblUsr {
+  background: $sp-blue;
+  color: white;
+}
+
+.msgMeta {
+  font-size: 10px;
+  color: $sp-muted;
+  margin-top: 3px;
+}
+
+/* Chat input */
+.chatRow {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.chatInp {
+  flex: 1;
+  min-height: 38px;
+  border: 1px solid #c8c6c4;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font: inherit;
+  resize: vertical;
+}
+
+/* PPT */
+.pptForm {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 10px;
+  align-items: end;
+}
+
+.fieldLbl {
+  font-size: 12px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.selInput {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #c8c6c4;
+  border-radius: $r;
+  font: inherit;
+  background: #fff;
+}
+
+.pptAction {
+  padding-top: 16px;
+}
+
+.pptRes {
+  display: none;
+  margin-top: 10px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: #e8f5e9;
+  border: 1px solid #a5d6a7;
+}
+
+.pptRes.vis {
+  display: flex;
+}
+
+.pptIcon {
+  font-size: 24px;
+}
+
+.pptBody {
+  flex: 1;
+}
+
+.pptName {
+  font-weight: 600;
+  color: $c-green;
+}
+
+.pptSub {
+  font-size: 12px;
+  color: $sp-muted;
+  margin-top: 2px;
+}
+
+/* Graph */
+.graphCanvas {
+  width: 100%;
+  height: 460px;
+  border: 1px solid $sp-border;
+  background: #0f1117;
+  display: block;
+  border-radius: 6px;
+}
+
+.graphLegend {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.graphLegItem {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 12px;
+  color: $sp-muted;
+}
+
+.legDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Architecture */
+.archWrap {
+  overflow-x: auto;
+}
+
+.archPlaceholder {
+  padding: 24px;
+  border: 1px solid $sp-border;
+  border-radius: 6px;
+  background: #faf9f8;
+  color: $sp-muted;
+}
+
+/* Analytics */
+.astatsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.astatCard {
+  padding: 12px;
+  border: 1px solid $sp-border;
+  border-radius: 8px;
+  background: #fff;
+  position: relative;
+}
+
+.c1 {
+  border-left: 4px solid $c-blue;
+}
+
+.c2 {
+  border-left: 4px solid $c-green;
+}
+
+.c3 {
+  border-left: 4px solid $c-purple;
+}
+
+.c4 {
+  border-left: 4px solid $c-amber;
+}
+
+.astatBig {
+  font-size: 20px;
+  font-weight: 300;
+}
+
+.astatLabel {
+  font-size: 12px;
+  color: $sp-muted;
+  margin-bottom: 10px;
+}
+
+.astatBarWrap {
+  height: 4px;
+  background: #eee;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.astatBar {
+  height: 100%;
+  transition: width 0.8s ease;
+}
+
+.astatSub {
+  font-size: 11px;
+  color: $sp-muted;
+  margin-top: 8px;
+}
+
+.astatsRow2 {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.miniStat {
+  flex: 1;
+  border: 1px solid $sp-border;
+  border-radius: 6px;
+  background: #fff;
+  padding: 12px;
+  text-align: center;
+}
+
+.miniVal {
+  font-weight: 600;
+  font-size: 22px;
+}
+
+.miniLbl {
+  font-size: 11px;
+  color: $sp-muted;
+}
+
+/* Activity */
+.activityList {
+  margin-top: 20px;
+  border: 1px solid $sp-border;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.actHdr {
+  font-weight: 700;
+  padding: 12px 14px;
+  background: #faf9f8;
+  border-bottom: 1px solid $sp-border;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: $sp-muted;
+}
+
+.actItem {
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px;
+  align-items: center;
+  border-bottom: 1px solid $sp-border;
+}
+
+.actItem:last-child {
+  border-bottom: none;
+}
+
+.actDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+.actTime {
+  margin-left: auto;
+  font-size: 11px;
+  color: $sp-muted;
+  white-space: nowrap;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.chip {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid $sp-border;
+  background: #fff;
+  color: $sp-muted;
+  cursor: pointer;
+  font: inherit;
+
+  &:hover {
+    border-color: $sp-blue;
+    color: $sp-blue;
+    background: $sp-blue-light;
+  }
+}
+
+.chip.act {
+  border-color: $c-purple;
+  color: $c-purple;
+  background: #e9e2f4;
+  font-weight: 600;
+}
+
+.over {
+  border-color: $sp-blue;
+  background: #f3f8fd;
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.fileSummary {
+  margin-top: 8px;
+  font-size: 12px;
+  color: $sp-muted;
+}
+
+.selectedFilesWrap {
+  margin-top: 12px;
+  border: 1px solid $sp-border;
+  border-radius: 6px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.selectedFilesHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: #faf9f8;
+  border-bottom: 1px solid $sp-border;
+  font-size: 12px;
+  font-weight: 700;
+  color: $sp-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.selectedFileItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid $sp-border;
+}
+
+.selectedFileItem:last-child {
+  border-bottom: none;
+}
+
+.selectedFileIcon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.selectedFileMeta {
+  flex: 1;
+  min-width: 0;
+}
+
+.selectedFileName {
+  font-size: 13px;
+  font-weight: 500;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.selectedFileSize {
+  font-size: 11px;
+  color: $sp-muted;
+  margin-top: 2px;
+}
