@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from 'react';
 import styles from './TribalKnowledge.module.scss';
 import { ITribalKnowledgeProps } from './ITribalKnowledgeProps';
 
+const API_BASE_URL = 'https://tribal-knowledge-platform-be.onrender.com';
+
 export type TabKey = 'mgr' | 'vp';
 
 type SourceCard = {
@@ -181,7 +183,7 @@ const TribalKnowledgePlatform: React.FC<ITribalKnowledgeProps> = ({ userDisplayN
           formData.append('sources', source.id);
         });
 
-      const response = await fetch('http://localhost:3000/ingest/start', {
+      const response = await fetch(`${API_BASE_URL}/ingest/start`, {
         method: 'POST',
         body: formData,
       });
@@ -204,7 +206,7 @@ const TribalKnowledgePlatform: React.FC<ITribalKnowledgeProps> = ({ userDisplayN
       ]);
 
       const interval = window.setInterval(async () => {
-        const statusResponse = await fetch(`http://localhost:3000/ingest/${job.id}`);
+        const statusResponse = await fetch(`${API_BASE_URL}/ingest/${job.id}`);
 
         if (!statusResponse.ok) {
           window.clearInterval(interval);
