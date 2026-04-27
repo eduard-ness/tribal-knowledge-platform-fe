@@ -33,8 +33,8 @@ type ChatMessage = {
 const AI_REPLIES: string[] = [
   "Based on the knowledge graph, <strong>IntellectIQ</strong> has 3 active epics this sprint. Main risk: a third-party API dependency that hasn't been load-tested. Team: 8 engineers + 2 UX designers.",
   'I found <strong>47 documents</strong> related to that topic across 3 projects. The most recent decision was March 12 — team chose microservices over monolith for scaling. Full decision log available.',
-  '<strong>Sustenance</strong> is at Week 11, status Green. Key stakeholder: Natan Morar. Next steering committee: Monday. I can generate the deck now if you\'d like.',
-  'The graph shows 3 related decisions linked to that risk, made between Feb–April. Two were resolved, one is still open. Owners: Diana (UX) and Vadim (Engineering).'
+  "<strong>Sustenance</strong> is at Week 11, status Green. Key stakeholder: Natan Morar. Next steering committee: Monday. I can generate the deck now if you'd like.",
+  'The graph shows 3 related decisions linked to that risk, made between Feb–April. Two were resolved, one is still open. Owners: Diana (UX) and Vadim (Engineering).',
 ];
 
 const TribalKnowledgePlatform: React.FC<ITribalKnowledgeProps> = ({ userDisplayName }) => {
@@ -45,22 +45,22 @@ const TribalKnowledgePlatform: React.FC<ITribalKnowledgeProps> = ({ userDisplayN
       icon: '💻',
       name: 'Local files',
       description: 'Bulk upload folders from your laptop — docs, PDFs, slides, spreadsheets',
-      selected: true
+      selected: true,
     },
     {
       id: 'sharepoint',
       icon: '📁',
       name: 'SharePoint',
       description: 'Sync from company SharePoint space automatically',
-      selected: true
+      selected: true,
     },
     {
       id: 'urls',
       icon: '🌐',
       name: 'Public URLs',
       description: 'Paste client website links — platform crawls and indexes them',
-      selected: false
-    }
+      selected: false,
+    },
   ]);
   const [urlInputs, setUrlInputs] = useState<string[]>(['']);
   const [ingestItems, setIngestItems] = useState<IngestItem[]>([]);
@@ -68,8 +68,8 @@ const TribalKnowledgePlatform: React.FC<ITribalKnowledgeProps> = ({ userDisplayN
     {
       id: 'welcome',
       who: 'ai',
-      html: 'Hello! I have access to <strong>2,847 documents</strong> across 14 active projects via the knowledge graph. Ask me anything about any project.'
-    }
+      html: 'Hello! I have access to <strong>2,847 documents</strong> across 14 active projects via the knowledge graph. Ask me anything about any project.',
+    },
   ]);
   const [chatInput, setChatInput] = useState<string>('');
   const [selectedProjectChip, setSelectedProjectChip] = useState<string>('All projects');
@@ -88,7 +88,9 @@ const TribalKnowledgePlatform: React.FC<ITribalKnowledgeProps> = ({ userDisplayN
   const initials = getInitials(userDisplayName ?? 'AN');
 
   const toggleSource = (id: string): void => {
-    setSourceCards((current) => current.map((card) => (card.id === id ? { ...card, selected: !card.selected } : card)));
+    setSourceCards((current) =>
+      current.map((card) => (card.id === id ? { ...card, selected: !card.selected } : card)),
+    );
   };
 
   const updateUrlAt = (index: number, value: string): void => {
@@ -100,147 +102,144 @@ const TribalKnowledgePlatform: React.FC<ITribalKnowledgeProps> = ({ userDisplayN
   };
 
   const removeUrl = (index: number): void => {
-    setUrlInputs((current) => (current.length === 1 ? [''] : current.filter((_, i) => i !== index)));
+    setUrlInputs((current) =>
+      current.length === 1 ? [''] : current.filter((_, i) => i !== index),
+    );
   };
 
-const handleFilesSelected = (files: FileList | null): void => {
-  if (!files || files.length === 0) {
-    return;
-  }
-
-  const incomingFiles = Array.from(files);
-
-  setSelectedFiles((current) => {
-    const existingKeys = new Set(
-      current.map((file) => `${file.name}-${file.size}-${file.lastModified}`),
-    );
-
-    const newFiles = incomingFiles.filter(
-      (file) => !existingKeys.has(`${file.name}-${file.size}-${file.lastModified}`),
-    );
-
-    return [...current, ...newFiles];
-  });
-};
-
-const openFilePicker = (): void => {
-  fileInputRef.current?.click();
-};
-
-const onFileInputChange = (
-  event: React.ChangeEvent<HTMLInputElement>,
-): void => {
-  handleFilesSelected(event.target.files);
-  event.target.value = '';
-};
-
-const onDropZoneDragOver = (
-  event: React.DragEvent<HTMLDivElement>,
-): void => {
-  event.preventDefault();
-  setIsDragOver(true);
-};
-
-const onDropZoneDragLeave = (
-  event: React.DragEvent<HTMLDivElement>,
-): void => {
-  event.preventDefault();
-  setIsDragOver(false);
-};
-
-const onDropZoneDrop = (event: React.DragEvent<HTMLDivElement>): void => {
-  event.preventDefault();
-  setIsDragOver(false);
-  handleFilesSelected(event.dataTransfer.files);
-};
-
-const removeSelectedFile = (indexToRemove: number): void => {
-  setSelectedFiles((current) =>
-    current.filter((_, index) => index !== indexToRemove),
-  );
-};
-
-const clearSelectedFiles = (): void => {
-  setSelectedFiles([]);
-};
-
-  const startIngest = async (): Promise<void> => {
-  try {
-    const formData = new FormData();
-
-    selectedFiles.forEach((file) => {
-      formData.append('files', file);
-    });
-
-    urlInputs
-      .map((url) => url.trim())
-      .filter(Boolean)
-      .forEach((url) => {
-        formData.append('urls', url);
-      });
-
-    const response = await fetch('http://localhost:3000/ingest/upload', {
-      method: 'POST',
-      body: formData,
-    });
-
-    if (!response.ok) {
-      throw new Error('Failed to start ingestion');
+  const handleFilesSelected = (files: FileList | null): void => {
+    if (!files || files.length === 0) {
+      return;
     }
 
-    const job = await response.json();
+    const incomingFiles = Array.from(files);
 
-    setIngestItems([
-      {
-        id: job.id,
-        icon: '📁',
-        name:
-          selectedFiles.length > 0
-            ? `${selectedFiles.length} file(s) selected`
-            : 'URL ingestion job',
-        status: job.status,
-        progress: job.progress,
-        detail: 'Queued for ingestion',
-      },
-    ]);
-
-    const interval = window.setInterval(async () => {
-      const statusResponse = await fetch(
-        `http://localhost:3000/ingest/${job.id}`,
+    setSelectedFiles((current) => {
+      const existingKeys = new Set(
+        current.map((file) => `${file.name}-${file.size}-${file.lastModified}`),
       );
 
-      if (!statusResponse.ok) {
-        window.clearInterval(interval);
-        return;
+      const newFiles = incomingFiles.filter(
+        (file) => !existingKeys.has(`${file.name}-${file.size}-${file.lastModified}`),
+      );
+
+      return [...current, ...newFiles];
+    });
+  };
+
+  const openFilePicker = (): void => {
+    fileInputRef.current?.click();
+  };
+
+  const onFileInputChange = (event: React.ChangeEvent<HTMLInputElement>): void => {
+    handleFilesSelected(event.target.files);
+    event.target.value = '';
+  };
+
+  const onDropZoneDragOver = (event: React.DragEvent<HTMLDivElement>): void => {
+    event.preventDefault();
+    setIsDragOver(true);
+  };
+
+  const onDropZoneDragLeave = (event: React.DragEvent<HTMLDivElement>): void => {
+    event.preventDefault();
+    setIsDragOver(false);
+  };
+
+  const onDropZoneDrop = (event: React.DragEvent<HTMLDivElement>): void => {
+    event.preventDefault();
+    setIsDragOver(false);
+    handleFilesSelected(event.dataTransfer.files);
+  };
+
+  const removeSelectedFile = (indexToRemove: number): void => {
+    setSelectedFiles((current) => current.filter((_, index) => index !== indexToRemove));
+  };
+
+  const clearSelectedFiles = (): void => {
+    setSelectedFiles([]);
+  };
+
+  const startIngest = async (): Promise<void> => {
+    try {
+      const formData = new FormData();
+
+      selectedFiles.forEach((file) => {
+        formData.append('files', file);
+      });
+
+      urlInputs
+        .map((url) => url.trim())
+        .filter(Boolean)
+        .forEach((url) => {
+          formData.append('urls', url);
+        });
+
+      sourceCards
+        .filter((source) => source.selected)
+        .forEach((source) => {
+          formData.append('sources', source.id);
+        });
+
+      const response = await fetch('http://localhost:3000/ingest/start', {
+        method: 'POST',
+        body: formData,
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to start ingestion');
       }
 
-      const status = await statusResponse.json();
+      const job = await response.json();
 
       setIngestItems([
         {
-          id: status.id,
+          id: job.id,
           icon: '📁',
-          name:
-            status.files?.length > 0
-              ? `${status.files.length} item(s) being ingested`
-              : 'Ingestion job',
-          status: status.status,
-          progress: status.progress,
-          detail:
-            status.status === 'done'
-              ? 'Indexed · entities extracted · graph updated'
-              : 'Processing… extracting entities',
+          name: `${job.files?.length ?? 0} item(s) queued`,
+          status: job.status,
+          progress: job.progress,
+          detail: 'Queued for ingestion',
         },
       ]);
 
-      if (status.status === 'done') {
-        window.clearInterval(interval);
-      }
-    }, 1000);
-  } catch (error) {
-    console.error('Failed to start ingestion', error);
-  }
-};
+      const interval = window.setInterval(async () => {
+        const statusResponse = await fetch(`http://localhost:3000/ingest/${job.id}`);
+
+        if (!statusResponse.ok) {
+          window.clearInterval(interval);
+          return;
+        }
+
+        const status = await statusResponse.json();
+
+        setIngestItems([
+          {
+            id: status.id,
+            icon: '📁',
+            name: `${status.files?.length ?? 0} item(s) being ingested`,
+            status: status.status,
+            progress: status.progress,
+            detail:
+              status.status === 'done'
+                ? 'Indexed · entities extracted · graph updated'
+                : 'Processing local files, SharePoint content and URLs…',
+          },
+        ]);
+
+        if (status.status === 'done') {
+          window.clearInterval(interval);
+        }
+      }, 1000);
+    } catch (error) {
+      console.error('Failed to start ingestion', error);
+    }
+  };
+
+  const isDisabled =
+    selectedFiles.length === 0 &&
+    urlInputs.every((u) => !u.trim()) &&
+    !sourceCards.some((s) => s.id === 'sharepoint' && s.selected);
 
   useEffect(() => {
     if (!ingestItems.some((item) => item.status === 'processing')) {
@@ -249,48 +248,50 @@ const clearSelectedFiles = (): void => {
 
     const interval = window.setInterval(() => {
       setIngestItems((current) =>
-        current.map((item, index) => {
-          if (item.status !== 'processing') {
-            return item;
-          }
+        current
+          .map((item, index) => {
+            if (item.status !== 'processing') {
+              return item;
+            }
 
-          const next = Math.min(item.progress + 6, 100);
+            const next = Math.min(item.progress + 6, 100);
 
-          if (next >= 100) {
-            const updated = {
-              ...item,
-              progress: 100,
-              status: 'done' as IngestStatus,
-              detail: 'Indexed · entities extracted · graph updated'
-            };
+            if (next >= 100) {
+              const updated = {
+                ...item,
+                progress: 100,
+                status: 'done' as IngestStatus,
+                detail: 'Indexed · entities extracted · graph updated',
+              };
 
-            const queueIndex = current.findIndex((x, i) => i !== index && x.status === 'queued');
-            if (queueIndex >= 0) {
+              const queueIndex = current.findIndex((x, i) => i !== index && x.status === 'queued');
+              if (queueIndex >= 0) {
+                return updated;
+              }
+
               return updated;
             }
 
-            return updated;
-          }
-
-          return {
-            ...item,
-            progress: next
-          };
-        }).map((item, _, array) => {
-          const hasProcessing = array.some((x) => x.status === 'processing');
-          if (!hasProcessing) {
-            const nextQueuedIndex = array.findIndex((x) => x.status === 'queued');
-            if (nextQueuedIndex >= 0 && array[nextQueuedIndex].id === item.id) {
-              return {
-                ...item,
-                status: 'processing' as IngestStatus,
-                progress: 10,
-                detail: 'Uploading and extracting content…'
-              };
+            return {
+              ...item,
+              progress: next,
+            };
+          })
+          .map((item, _, array) => {
+            const hasProcessing = array.some((x) => x.status === 'processing');
+            if (!hasProcessing) {
+              const nextQueuedIndex = array.findIndex((x) => x.status === 'queued');
+              if (nextQueuedIndex >= 0 && array[nextQueuedIndex].id === item.id) {
+                return {
+                  ...item,
+                  status: 'processing' as IngestStatus,
+                  progress: 10,
+                  detail: 'Uploading and extracting content…',
+                };
+              }
             }
-          }
-          return item;
-        })
+            return item;
+          }),
       );
     }, 180);
 
@@ -306,7 +307,7 @@ const clearSelectedFiles = (): void => {
     const nextUserMessage: ChatMessage = {
       id: `user-${Date.now()}`,
       who: 'user',
-      html: escapeHtml(trimmed)
+      html: escapeHtml(trimmed),
     };
 
     setMessages((current) => [...current, nextUserMessage]);
@@ -319,8 +320,8 @@ const clearSelectedFiles = (): void => {
         {
           id: `ai-${Date.now()}`,
           who: 'ai',
-          html: nextReply
-        }
+          html: nextReply,
+        },
       ]);
       setReplyIndex((current) => current + 1);
     }, 900);
@@ -357,7 +358,9 @@ const clearSelectedFiles = (): void => {
           </div>
           <div>
             <div className={styles.wpHdrTitle}>Tribal Knowledge Platform</div>
-            <div className={styles.wpHdrSub}>Ingest · Graph DB · Context Engineering · MCP Retrieval</div>
+            <div className={styles.wpHdrSub}>
+              Ingest · Graph DB · Context Engineering · MCP Retrieval
+            </div>
           </div>
           <div className={styles.wpBadge}>● Live</div>
         </div>
@@ -365,14 +368,18 @@ const clearSelectedFiles = (): void => {
         <div className={styles.wpTabs}>
           <button
             type="button"
-            className={[styles.wpTab, styles.tMgr, activeTab === 'mgr' ? styles.act : ''].filter(Boolean).join(' ')}
+            className={[styles.wpTab, styles.tMgr, activeTab === 'mgr' ? styles.act : '']
+              .filter(Boolean)
+              .join(' ')}
             onClick={() => setActiveTab('mgr')}
           >
             📤 Manager — upload
           </button>
           <button
             type="button"
-            className={[styles.wpTab, styles.tVp, activeTab === 'vp' ? styles.act : ''].filter(Boolean).join(' ')}
+            className={[styles.wpTab, styles.tVp, activeTab === 'vp' ? styles.act : '']
+              .filter(Boolean)
+              .join(' ')}
             onClick={() => setActiveTab('vp')}
           >
             💬 Senior VP — query
@@ -382,7 +389,9 @@ const clearSelectedFiles = (): void => {
         {activeTab === 'mgr' && (
           <div className={[styles.wpPanel, styles.vis].join(' ')}>
             <div className={styles.callout}>
-              Upload all your project knowledge in one shot — local files, SharePoint docs, and public client URLs. The platform handles ingestion, graph indexing, and context engineering automatically.
+              Upload all your project knowledge in one shot — local files, SharePoint docs, and
+              public client URLs. The platform handles ingestion, graph indexing, and context
+              engineering automatically.
             </div>
 
             <div className={styles.secLbl}>Step 1 — Choose sources</div>
@@ -391,7 +400,9 @@ const clearSelectedFiles = (): void => {
                 <button
                   key={card.id}
                   type="button"
-                  className={[styles.srcCard, card.selected ? styles.sel : ''].filter(Boolean).join(' ')}
+                  className={[styles.srcCard, card.selected ? styles.sel : '']
+                    .filter(Boolean)
+                    .join(' ')}
                   onClick={() => toggleSource(card.id)}
                 >
                   <div className={styles.srcIcon}>{card.icon}</div>
@@ -402,79 +413,78 @@ const clearSelectedFiles = (): void => {
             </div>
 
             <div className={styles.secLbl}>Step 2 — Upload files</div>
-           <div
-  className={[styles.dropzone, isDragOver ? styles.over : '']
-    .filter(Boolean)
-    .join(' ')}
-  role="button"
-  tabIndex={0}
-  onClick={openFilePicker}
-  onDragOver={onDropZoneDragOver}
-  onDragLeave={onDropZoneDragLeave}
-  onDrop={onDropZoneDrop}
-  onKeyDown={(event) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      openFilePicker();
-    }
-  }}
->
-  <input
-    ref={fileInputRef}
-    type="file"
-    multiple
-    className={styles.hiddenInput}
-    onChange={onFileInputChange}
-  />
+            <div
+              className={[styles.dropzone, isDragOver ? styles.over : ''].filter(Boolean).join(' ')}
+              role="button"
+              tabIndex={0}
+              onClick={openFilePicker}
+              onDragOver={onDropZoneDragOver}
+              onDragLeave={onDropZoneDragLeave}
+              onDrop={onDropZoneDrop}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault();
+                  openFilePicker();
+                }
+              }}
+            >
+              <input
+                ref={fileInputRef}
+                type="file"
+                multiple
+                className={styles.hiddenInput}
+                onChange={onFileInputChange}
+              />
 
-  <div className={styles.dzIcon}>📂</div>
-  <div className={styles.dzTitle}>Drag &amp; drop folders or files here</div>
-  <div className={styles.dzSub}>
-    or browse to upload · Any file type · No size limit
-  </div>
+              <div className={styles.dzIcon}>📂</div>
+              <div className={styles.dzTitle}>Drag &amp; drop folders or files here</div>
+              <div className={styles.dzSub}>
+                or browse to upload · Any file type · No size limit
+              </div>
 
-  {selectedFiles.length > 0 && (
-    <div className={styles.fileSummary}>
-      {selectedFiles.length} file{selectedFiles.length > 1 ? 's' : ''} selected
-    </div>
-  )}
-</div>
+              {selectedFiles.length > 0 && (
+                <div className={styles.fileSummary}>
+                  {selectedFiles.length} file{selectedFiles.length > 1 ? 's' : ''} selected
+                </div>
+              )}
+            </div>
 
-{selectedFiles.length > 0 && (
-  <div className={styles.selectedFilesWrap}>
-    <div className={styles.selectedFilesHeader}>
-      <span>Selected files</span>
-      <button
-        type="button"
-        className={[styles.btn, styles.btnS, styles.btnSm].join(' ')}
-        onClick={clearSelectedFiles}
-      >
-        Clear all
-      </button>
-    </div>
+            {selectedFiles.length > 0 && (
+              <div className={styles.selectedFilesWrap}>
+                <div className={styles.selectedFilesHeader}>
+                  <span>Selected files</span>
+                  <button
+                    type="button"
+                    className={[styles.btn, styles.btnS, styles.btnSm].join(' ')}
+                    onClick={clearSelectedFiles}
+                  >
+                    Clear all
+                  </button>
+                </div>
 
-    {selectedFiles.map((file, index) => (
-      <div
-        key={`${file.name}-${file.size}-${file.lastModified}-${index}`}
-        className={styles.selectedFileItem}
-      >
-        <span className={styles.selectedFileIcon}>{getFileIcon(file.name)}</span>
-        <div className={styles.selectedFileMeta}>
-          <div className={styles.selectedFileName}>{file.name}</div>
-          <div className={styles.selectedFileSize}>{formatFileSize(file.size)}</div>
-        </div>
-        <button
-          type="button"
-          className={[styles.btn, styles.btnS, styles.btnSm].join(' ')}
-          onClick={() => removeSelectedFile(index)}
-        >
-          Remove
-        </button>
-      </div>
-    ))}
-  </div>
-)}
+                {selectedFiles.map((file, index) => (
+                  <div
+                    key={`${file.name}-${file.size}-${file.lastModified}-${index}`}
+                    className={styles.selectedFileItem}
+                  >
+                    <span className={styles.selectedFileIcon}>{getFileIcon(file.name)}</span>
 
+                    <div className={styles.selectedFileMeta}>
+                      <div className={styles.selectedFileName}>{file.name}</div>
+                      <div className={styles.selectedFileSize}>{formatFileSize(file.size)}</div>
+                    </div>
+
+                    <button
+                      type="button"
+                      className={[styles.btn, styles.btnS, styles.btnSm].join(' ')}
+                      onClick={() => removeSelectedFile(index)}
+                    >
+                      Remove
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
             <div className={styles.secLbl}>Step 3 — Add public URLs (optional)</div>
             <div>
               {urlInputs.map((url, index) => (
@@ -487,7 +497,11 @@ const clearSelectedFiles = (): void => {
                     onChange={(e) => updateUrlAt(index, e.target.value)}
                   />
                   {index === urlInputs.length - 1 ? (
-                    <button type="button" className={[styles.btn, styles.btnS, styles.btnSm].join(' ')} onClick={addUrl}>
+                    <button
+                      type="button"
+                      className={[styles.btn, styles.btnS, styles.btnSm].join(' ')}
+                      onClick={addUrl}
+                    >
                       + Add
                     </button>
                   ) : (
@@ -505,15 +519,14 @@ const clearSelectedFiles = (): void => {
 
             <div className={styles.divider} />
             <div className={styles.actionRow}>
-              <button type="button" className={[styles.btn, styles.btnP].join(' ')} onClick={startIngest}>
+              <button
+                type="button"
+                className={[styles.btn, styles.btnP].join(' ')}
+                onClick={startIngest}
+                disabled={isDisabled}
+              >
                 Start ingestion
               </button>
-              <button type="button" className={[styles.btn, styles.btnS].join(' ')} onClick={startIngest}>
-                Schedule for tonight
-              </button>
-              <span className={styles.estimate}>
-                Estimated: ~4 min for {selectedFiles.length > 0 ? selectedFiles.length : 847} item{selectedFiles.length === 1 ? '' : 's'}
-              </span>
             </div>
 
             {ingestItems.length > 0 && (
@@ -531,7 +544,11 @@ const clearSelectedFiles = (): void => {
                         </div>
                         <div className={styles.ingestDetail}>{item.detail}</div>
                       </div>
-                      <span className={[styles.badge, styles[statusBadgeClass(item.status)]].join(' ')}>{item.status}</span>
+                      <span
+                        className={[styles.badge, styles[statusBadgeClass(item.status)]].join(' ')}
+                      >
+                        {item.status}
+                      </span>
                     </div>
                   ))}
                 </div>
@@ -543,35 +560,56 @@ const clearSelectedFiles = (): void => {
         {activeTab === 'vp' && (
           <div className={[styles.wpPanel, styles.vis].join(' ')}>
             <div className={styles.callout}>
-              Query any project in plain English. The AI searches the full knowledge graph — built from all indexed docs — and surfaces decisions, risks, team info, and context instantly.
+              Query any project in plain English. The AI searches the full knowledge graph — built
+              from all indexed docs — and surfaces decisions, risks, team info, and context
+              instantly.
             </div>
 
             <div className={styles.secLbl}>Filter by project</div>
             <div className={styles.chips}>
-              {['All projects', 'IntellectIQ', 'Sustenance', 'Project Alpha', 'Project Beta'].map((chip) => (
-                <button
-                  key={chip}
-                  type="button"
-                  className={[styles.chip, selectedProjectChip === chip ? styles.act : ''].filter(Boolean).join(' ')}
-                  onClick={() => setSelectedProjectChip(chip)}
-                >
-                  {chip}
-                </button>
-              ))}
+              {['All projects', 'IntellectIQ', 'Sustenance', 'Project Alpha', 'Project Beta'].map(
+                (chip) => (
+                  <button
+                    key={chip}
+                    type="button"
+                    className={[styles.chip, selectedProjectChip === chip ? styles.act : '']
+                      .filter(Boolean)
+                      .join(' ')}
+                    onClick={() => setSelectedProjectChip(chip)}
+                  >
+                    {chip}
+                  </button>
+                ),
+              )}
             </div>
 
             <div className={styles.chatArea}>
               {messages.map((message) => (
-                <div className={[styles.msg, message.who === 'user' ? styles.user : ''].filter(Boolean).join(' ')} key={message.id}>
-                  <div className={[styles.msgAv, message.who === 'ai' ? styles.avAi : styles.avUsr].join(' ')}>
+                <div
+                  className={[styles.msg, message.who === 'user' ? styles.user : '']
+                    .filter(Boolean)
+                    .join(' ')}
+                  key={message.id}
+                >
+                  <div
+                    className={[
+                      styles.msgAv,
+                      message.who === 'ai' ? styles.avAi : styles.avUsr,
+                    ].join(' ')}
+                  >
                     {message.who === 'ai' ? 'TK' : initials}
                   </div>
                   <div>
                     <div
-                      className={[styles.msgBbl, message.who === 'ai' ? styles.bblAi : styles.bblUsr].join(' ')}
+                      className={[
+                        styles.msgBbl,
+                        message.who === 'ai' ? styles.bblAi : styles.bblUsr,
+                      ].join(' ')}
                       dangerouslySetInnerHTML={{ __html: message.html }}
                     />
-                    <div className={styles.msgMeta}>{message.who === 'ai' ? 'Tribal Knowledge AI' : 'You'} · just now</div>
+                    <div className={styles.msgMeta}>
+                      {message.who === 'ai' ? 'Tribal Knowledge AI' : 'You'} · just now
+                    </div>
                   </div>
                 </div>
               ))}
@@ -586,7 +624,11 @@ const clearSelectedFiles = (): void => {
                 onChange={(e) => setChatInput(e.target.value)}
                 onKeyDown={onChatKeyDown}
               />
-              <button type="button" className={[styles.btn, styles.btnP].join(' ')} onClick={sendMessage}>
+              <button
+                type="button"
+                className={[styles.btn, styles.btnP].join(' ')}
+                onClick={sendMessage}
+              >
                 Send
               </button>
             </div>
@@ -596,7 +638,11 @@ const clearSelectedFiles = (): void => {
             <div className={styles.pptForm}>
               <div>
                 <label className={styles.fieldLbl}>Project</label>
-                <select className={styles.selInput} value={pptProject} onChange={(e) => setPptProject(e.target.value)}>
+                <select
+                  className={styles.selInput}
+                  value={pptProject}
+                  onChange={(e) => setPptProject(e.target.value)}
+                >
                   <option>IntellectIQ</option>
                   <option>Sustenance</option>
                   <option>Project Alpha</option>
@@ -605,7 +651,11 @@ const clearSelectedFiles = (): void => {
               </div>
               <div>
                 <label className={styles.fieldLbl}>Conference / audience</label>
-                <select className={styles.selInput} value={pptAudience} onChange={(e) => setPptAudience(e.target.value)}>
+                <select
+                  className={styles.selInput}
+                  value={pptAudience}
+                  onChange={(e) => setPptAudience(e.target.value)}
+                >
                   <option>Q3 Leadership Review</option>
                   <option>Client Steering Committee</option>
                   <option>Board presentation</option>
@@ -613,17 +663,25 @@ const clearSelectedFiles = (): void => {
                 </select>
               </div>
               <div className={styles.pptAction}>
-                <button type="button" className={[styles.btn, styles.btnP].join(' ')} onClick={generatePpt}>
+                <button
+                  type="button"
+                  className={[styles.btn, styles.btnP].join(' ')}
+                  onClick={generatePpt}
+                >
                   Generate PPT
                 </button>
               </div>
             </div>
 
-            <div className={[styles.pptRes, pptVisible ? styles.vis : ''].filter(Boolean).join(' ')}>
+            <div
+              className={[styles.pptRes, pptVisible ? styles.vis : ''].filter(Boolean).join(' ')}
+            >
               <div className={styles.pptIcon}>📊</div>
               <div className={styles.pptBody}>
                 <div className={styles.pptName}>{pptName}</div>
-                <div className={styles.pptSub}>12 slides · AI-structured · sourced from 143 documents</div>
+                <div className={styles.pptSub}>
+                  12 slides · AI-structured · sourced from 143 documents
+                </div>
               </div>
               <button type="button" className={[styles.btn, styles.btnP, styles.btnSm].join(' ')}>
                 Download
@@ -682,11 +740,7 @@ function getFileIcon(fileName: string): string {
     return '📝';
   }
 
-  if (
-    lower.endsWith('.xls') ||
-    lower.endsWith('.xlsx') ||
-    lower.endsWith('.csv')
-  ) {
+  if (lower.endsWith('.xls') || lower.endsWith('.xlsx') || lower.endsWith('.csv')) {
     return '📈';
   }
 

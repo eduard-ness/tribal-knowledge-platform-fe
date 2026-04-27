@@ -17,7 +17,11 @@ $c-teal: #00796b;
 
 /* Root */
 .tkpRoot {
-  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family:
+    'Segoe UI',
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
   background: $sp-page;
   color: #323130;
   font-size: 14px;
@@ -26,7 +30,6 @@ $c-teal: #00796b;
 .act {
   font-weight: 600;
 }
-
 
 /* Colors */
 .cBlue {
@@ -297,9 +300,16 @@ $c-teal: #00796b;
 .btnP {
   background: $sp-blue;
   color: white;
+  border: none;
 
   &:hover {
     background: $sp-blue-dark;
+  }
+
+  &:disabled {
+    background: #c8c6c4;
+    color: #605e5c;
+    cursor: not-allowed;
   }
 }
 
@@ -329,12 +339,6 @@ $c-teal: #00796b;
   display: flex;
   gap: 10px;
   align-items: center;
-}
-
-.estimate {
-  margin-left: auto;
-  font-size: 12px;
-  color: $sp-muted;
 }
 
 /* Ingest */
@@ -757,6 +761,79 @@ $c-teal: #00796b;
   color: $c-purple;
   background: #e9e2f4;
   font-weight: 600;
+}
+
+.over {
+  border-color: $sp-blue;
+  background: #f3f8fd;
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.fileSummary {
+  margin-top: 8px;
+  font-size: 12px;
+  color: $sp-muted;
+}
+
+.selectedFilesWrap {
+  margin-top: 12px;
+  border: 1px solid $sp-border;
+  border-radius: 6px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.selectedFilesHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: #faf9f8;
+  border-bottom: 1px solid $sp-border;
+  font-size: 12px;
+  font-weight: 700;
+  color: $sp-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.selectedFileItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid $sp-border;
+}
+
+.selectedFileItem:last-child {
+  border-bottom: none;
+}
+
+.selectedFileIcon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.selectedFileMeta {
+  flex: 1;
+  min-width: 0;
+}
+
+.selectedFileName {
+  font-size: 13px;
+  font-weight: 500;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.selectedFileSize {
+  font-size: 11px;
+  color: $sp-muted;
+  margin-top: 2px;
 }
 
 .over {
